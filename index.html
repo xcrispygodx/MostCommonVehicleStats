@@ -358,6 +358,23 @@
             border-radius: 12px;
         }
 
+        .vp-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .vp-years {
+            font-size: 0.72em;
+            font-weight: 700;
+            color: #555;
+            font-variant-numeric: tabular-nums;
+            background: #eef1f6;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
         .vp-value {
             background: #e8f5e9;
             border: 1px solid #a5d6a7;
@@ -1086,6 +1103,16 @@
             return base;
         }
 
+        function yearRangeForMake(make) {
+            const years = TEXAS_DATA
+                .filter(d => d.make === make && d.year >= minYear && d.year <= maxYear)
+                .map(d => d.year);
+            if (!years.length) return '';
+            const fmt = y => String(y).slice(2);
+            const lo = Math.min(...years), hi = Math.max(...years);
+            return lo === hi ? fmt(lo) : `${fmt(lo)}-${fmt(hi)}`;
+        }
+
         function buildUsedOverview() {
             const map = {};
             Object.values(USED_PARTS).forEach(list => list.forEach(p => {
@@ -1129,6 +1156,7 @@
                     .slice(0, 6);
                 const estValue = parts.reduce((s, p) => s + p.resale, 0);
                 const maxResale = Math.max(...parts.map(p => p.resale));
+                const yr = yearRangeForMake(make);
                 const items = parts.map((p, i) => {
                     const hot = i === 0 ? ' vp-hot' : '';
                     const valHi = p.resale === maxResale ? ' vp-valhi' : '';
@@ -1140,7 +1168,8 @@
                 }).join('');
                 return `<div class="vp-card">` +
                        `<div class="vp-head"><span class="vp-make">${make}</span>` +
-                       `<span class="vp-class">${CLASS_LABEL[cls]}</span></div>` +
+                       `<span class="vp-meta"><span class="vp-class">${CLASS_LABEL[cls]}</span>` +
+                       `<span class="vp-years">${yr}</span></span></div>` +
                        `<div class="vp-value">Est. part-out value: <span>$${estValue.toLocaleString()}</span></div>` +
                        `<ul class="vp-list">${items}</ul></div>`;
             }).join('');
