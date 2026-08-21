@@ -168,97 +168,29 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             margin-bottom: 25px;
             text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
         }
         
         .year-filter h3 {
             color: #1e3c72;
-            margin-bottom: 15px;
+            margin: 0;
             font-size: 1.1em;
         }
         
-        .slider-container {
-            position: relative;
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-            height: 40px;
-        }
-        
-        .slider-labels {
-            display: flex;
-            justify-content: space-between;
-            max-width: 600px;
-            margin: 10px auto 0;
-            font-size: 0.85em;
-            color: #666;
-            font-weight: 500;
-        }
-        
-        .range-slider {
-            position: absolute;
-            width: 100%;
-            pointer-events: none;
-            -webkit-appearance: none;
-            appearance: none;
-            height: 6px;
-            background: transparent;
-            outline: none;
-        }
-        
-        .range-slider::-webkit-slider-thumb {
-            pointer-events: all;
-            -webkit-appearance: none;
-            appearance: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #1e3c72;
-            cursor: pointer;
-            border: 3px solid white;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-            position: relative;
-            z-index: 2;
-        }
-        
-        .range-slider::-moz-range-thumb {
-            pointer-events: all;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #1e3c72;
-            cursor: pointer;
-            border: 3px solid white;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-            position: relative;
-            z-index: 2;
-        }
-        
-        .slider-track {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            height: 6px;
-            width: 100%;
-            background: #ddd;
-            border-radius: 3px;
-            z-index: 1;
-        }
-        
-        .slider-range {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            height: 6px;
-            background: linear-gradient(90deg, #1e3c72, #2a5298);
-            border-radius: 3px;
-            z-index: 1;
-        }
-        
-        .year-display {
-            font-size: 1.2em;
-            font-weight: bold;
+        .year-filter select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            background: white;
             color: #1e3c72;
-            margin-bottom: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 200px;
         }
     </style>
 </head>
@@ -290,23 +222,17 @@
         </div>
         
         <div class="year-filter">
-            <h3>Filter by Year Range</h3>
-            <div class="year-display" id="yearDisplay">2018 - 2024</div>
-            <div class="slider-container">
-                <div class="slider-track"></div>
-                <div class="slider-range" id="sliderRange"></div>
-                <input type="range" class="range-slider" id="minYear" min="2018" max="2024" value="2018" step="1">
-                <input type="range" class="range-slider" id="maxYear" min="2018" max="2024" value="2024" step="1">
-            </div>
-            <div class="slider-labels">
-                <span>2018</span>
-                <span>2019</span>
-                <span>2020</span>
-                <span>2021</span>
-                <span>2022</span>
-                <span>2023</span>
-                <span>2024</span>
-            </div>
+            <h3>Filter by Year</h3>
+            <select id="yearSelect" onchange="updateYearFilter()">
+                <option value="all">All Years (2018-2024)</option>
+                <option value="2018">2018</option>
+                <option value="2019">2019</option>
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+            </select>
         </div>
         
         <div class="controls">
@@ -564,26 +490,15 @@
             ebayChart = createChart('ebayChart', ebayLabels, ebayValues, 'Units Sold', true);
         }
 
-        function updateSlider() {
-            let min = parseInt(document.getElementById('minYear').value);
-            let max = parseInt(document.getElementById('maxYear').value);
-            
-            if (min > max) {
-                [min, max] = [max, min];
-                document.getElementById('minYear').value = min;
-                document.getElementById('maxYear').value = max;
+        function updateYearFilter() {
+            const year = document.getElementById('yearSelect').value;
+            if (year === 'all') {
+                minYear = 2018;
+                maxYear = 2024;
+            } else {
+                minYear = parseInt(year);
+                maxYear = parseInt(year);
             }
-            
-            minYear = min;
-            maxYear = max;
-            document.getElementById('yearDisplay').textContent = `${minYear} - ${maxYear}`;
-            
-            const range = document.getElementById('sliderRange');
-            const minPercent = ((minYear - 2018) / (2024 - 2018)) * 100;
-            const maxPercent = ((maxYear - 2018) / (2024 - 2018)) * 100;
-            range.style.left = minPercent + '%';
-            range.style.width = (maxPercent - minPercent) + '%';
-            
             initCharts();
             updateStats();
         }
@@ -607,10 +522,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             initCharts();
             updateStats();
-            updateSlider();
             
-            document.getElementById('minYear').addEventListener('input', updateSlider);
-            document.getElementById('maxYear').addEventListener('input', updateSlider);
+            document.getElementById('yearSelect').addEventListener('change', updateYearFilter);
         });
     </script>
 </body>
