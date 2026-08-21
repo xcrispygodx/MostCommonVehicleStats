@@ -319,7 +319,7 @@
 
         .vehicle-parts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
         }
 
@@ -329,13 +329,15 @@
             border-radius: 12px;
             padding: 18px 20px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
         }
 
         .vp-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             padding-bottom: 10px;
             border-bottom: 1px solid #e3e9f2;
         }
@@ -356,6 +358,23 @@
             border-radius: 12px;
         }
 
+        .vp-value {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            color: #1b5e20;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            font-size: 0.88em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .vp-value span {
+            font-weight: 800;
+            font-size: 1.1em;
+        }
+
         .vp-list {
             list-style: none;
             display: flex;
@@ -369,8 +388,9 @@
             justify-content: space-between;
             background: white;
             border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 0.95em;
+            padding: 9px 12px;
+            font-size: 0.92em;
+            gap: 10px;
         }
 
         .vp-list li.vp-hot {
@@ -378,23 +398,71 @@
             border: 1px solid #ffcc80;
         }
 
+        .vp-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
         .vp-part {
             font-weight: 600;
             color: #333;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .vp-hot .vp-part::before {
-            content: "🔥";
+            content: "\1F525";
+            font-size: 0.85em;
+        }
+
+        .vp-tag {
+            align-self: flex-start;
+            font-size: 0.6em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .tag-refurb { background: #e3f2fd; color: #1565c0; }
+        .tag-pull   { background: #e8f5e9; color: #2e7d32; }
+        .tag-core   { background: #fff3e0; color: #e65100; }
+
+        .vp-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .vp-demand {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+        .vp-demand::after {
+            content: "/wk";
+            font-weight: 400;
+            color: #888;
+            font-size: 0.78em;
+            margin-left: 2px;
+        }
+
+        .vp-resale {
+            color: #2e7d32;
+            font-weight: 600;
             font-size: 0.9em;
         }
 
-        .vp-count {
-            color: #1e3c72;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
+        .vp-resale.vp-valhi {
+            color: #1b5e20;
+            font-weight: 800;
         }
     </style>
 </head>
@@ -496,8 +564,8 @@
         
         <div class="live-section">
             <div class="live-header">
-                <h2>High-Demand Used Parts by Vehicle <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
-                <p class="live-sub">eBay used-part demand matched to the top vehicles in the selected year range &mdash; updates as demand spikes</p>
+                <h2>High-Demand Used Parts by Vehicle (Auction Part-Out) <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
+                <p class="live-sub">Refurbishable used-part demand &amp; resale matched to the top auction vehicles in the selected year range &mdash; updates live as demand shifts &middot; <strong>Refurb</strong> recondition &amp; sell &middot; <strong>Pull</strong> flip as-is &middot; <strong>Core</strong> scrap value</p>
             </div>
             <div id="vehiclePartsGrid" class="vehicle-parts-grid"></div>
         </div>
@@ -767,6 +835,7 @@
         let liveEvents = [];
         let weeklySalesTotal = 0;
         let sessionStart = Date.now();
+        let liveDemand = {};
 
         function topWeekly() {
             const entries = Object.entries(liveWeekly).sort((a, b) => b[1] - a[1]).slice(0, 12);
@@ -777,7 +846,8 @@
         }
 
         function initLiveWeekly() {
-            liveWeekly = Object.assign({}, EBAY_DATA);
+            liveWeekly = {};
+            USED_OVERVIEW.forEach(p => { liveWeekly[p.name] = p.demand; });
             weeklySalesTotal = Object.values(liveWeekly).reduce((a, b) => a + b, 0);
             const ctx = document.getElementById('weeklyChart').getContext('2d');
             const { labels, values } = topWeekly();
@@ -861,6 +931,13 @@
             updateWeeklyChart();
             renderFeed();
             updateWeeklyStats();
+
+            const demandKeys = Object.keys(liveDemand);
+            for (let i = 0; i < 12; i++) {
+                const k = demandKeys[Math.floor(Math.random() * demandKeys.length)];
+                const delta = Math.floor((Math.random() - 0.4) * 7);
+                liveDemand[k] = Math.max(5, liveDemand[k] + delta);
+            }
             renderVehicleParts();
         }
 
@@ -878,12 +955,118 @@
 
         const CLASS_LABEL = { truck: "Truck", sedan: "Sedan", suv: "SUV", ev: "EV", hybrid: "Hybrid" };
 
-        const CLASS_PARTS = {
-            truck:  ["Brake Pads", "Brake Rotors", "Tires", "Oil Filters", "Air Filters", "Suspension Parts", "Car Batteries", "Alternators", "Spark Plugs", "Radiators", "Catalytic Converters", "Water Pumps", "Transmission Parts", "Engine Parts", "Wiper Blades"],
-            sedan:  ["Brake Pads", "Oil Filters", "Air Filters", "Spark Plugs", "Car Batteries", "Tires", "Brake Rotors", "Alternators", "Radiators", "Catalytic Converters", "Wiper Blades", "Water Pumps", "Engine Parts"],
-            suv:    ["Brake Pads", "Tires", "Oil Filters", "Air Filters", "Brake Rotors", "Suspension Parts", "Car Batteries", "Spark Plugs", "Wiper Blades", "Radiators", "Alternators"],
-            ev:     ["Car Batteries", "Suspension Parts", "Brake Pads", "Tires", "Wiper Blades", "Air Filters"],
-            hybrid: ["Car Batteries", "Brake Pads", "Air Filters", "Oil Filters", "Spark Plugs", "Radiators", "Wiper Blades"]
+        // ----- Detailed refurbishable / used-part catalog (per vehicle class) -----
+        // demand = estimated weekly units pulled & resold from auction vehicles.
+        // resale = typical refurbished/used resale $ per unit.
+        // tag: refurb = recondition & sell, pull = pull & flip as-is, core = scrap/refinery value.
+        const USED_PARTS = {
+            truck: [
+                { name: "Tailgate w/ Backup Camera",     demand: 190, resale: 420,  tag: "pull" },
+                { name: "LED Headlight Assembly",        demand: 210, resale: 360,  tag: "refurb" },
+                { name: "Taillight Assembly",             demand: 160, resale: 150,  tag: "pull" },
+                { name: "Power Door Mirror",              demand: 170, resale: 230,  tag: "refurb" },
+                { name: "Grille Assembly",               demand: 150, resale: 260,  tag: "pull" },
+                { name: "Front Bumper",                  demand: 130, resale: 320,  tag: "pull" },
+                { name: "ABS Control Module",            demand: 90,  resale: 300,  tag: "refurb" },
+                { name: "Instrument Cluster",            demand: 70,  resale: 290,  tag: "refurb" },
+                { name: "SYNC / Nav Head Unit",          demand: 110, resale: 260,  tag: "refurb" },
+                { name: "Catalytic Converter",           demand: 140, resale: 520,  tag: "core" },
+                { name: "V8 / EcoBoost Engine",          demand: 60,  resale: 2600, tag: "pull" },
+                { name: "6R80 / 10R80 Transmission",      demand: 55,  resale: 1900, tag: "pull" },
+                { name: "Leather Seat (Heated)",         demand: 80,  resale: 420,  tag: "pull" },
+                { name: "Fuel Pump Module",              demand: 120, resale: 190,  tag: "refurb" },
+                { name: 'Alloy Wheel 20"',                demand: 220, resale: 190,  tag: "pull" }
+            ],
+            sedan: [
+                { name: "Headlight Assembly",            demand: 200, resale: 185,  tag: "refurb" },
+                { name: "Taillight Assembly",            demand: 180, resale: 125,  tag: "pull" },
+                { name: "Power Window Regulator",        demand: 160, resale: 95,   tag: "refurb" },
+                { name: "Alternator",                    demand: 150, resale: 130,  tag: "refurb" },
+                { name: "Starter Motor",                 demand: 140, resale: 115,  tag: "refurb" },
+                { name: "Fuel Pump Module",              demand: 130, resale: 135,  tag: "refurb" },
+                { name: "ABS Control Module",            demand: 100, resale: 225,  tag: "refurb" },
+                { name: "Radio / Head Unit",             demand: 120, resale: 155,  tag: "refurb" },
+                { name: "Instrument Cluster",            demand: 70,  resale: 205,  tag: "refurb" },
+                { name: "Catalytic Converter",           demand: 150, resale: 310,  tag: "core" },
+                { name: "Engine (Long Block)",           demand: 70,  resale: 1250, tag: "pull" },
+                { name: "Transmission",                  demand: 65,  resale: 950,  tag: "pull" },
+                { name: "Alloy Wheel",                   demand: 180, resale: 125,  tag: "pull" },
+                { name: "Bumper Cover",                  demand: 140, resale: 120,  tag: "pull" },
+                { name: "Airbag Module",                 demand: 60,  resale: 260,  tag: "refurb" }
+            ],
+            suv: [
+                { name: "LED Headlight Assembly",        demand: 190, resale: 305,  tag: "refurb" },
+                { name: "Taillight Assembly",            demand: 170, resale: 165,  tag: "pull" },
+                { name: "Liftgate / Hatch",              demand: 90,  resale: 410,  tag: "pull" },
+                { name: "Power Door Mirror",             demand: 160, resale: 205,  tag: "refurb" },
+                { name: "ABS Control Module",            demand: 95,  resale: 285,  tag: "refurb" },
+                { name: "Nav / Infotainment Unit",       demand: 110, resale: 305,  tag: "refurb" },
+                { name: "Catalytic Converter",           demand: 140, resale: 410,  tag: "core" },
+                { name: "Alloy Wheel",                   demand: 170, resale: 165,  tag: "pull" },
+                { name: "Engine",                        demand: 60,  resale: 1850, tag: "pull" },
+                { name: "Transmission",                  demand: 55,  resale: 1450, tag: "pull" },
+                { name: "Fuel Pump Module",              demand: 120, resale: 175,  tag: "refurb" },
+                { name: "Radiator / Condenser",          demand: 100, resale: 140,  tag: "pull" }
+            ],
+            ev: [
+                { name: "HV Battery Module",             demand: 40,  resale: 1500, tag: "refurb" },
+                { name: "Rear Drive Unit",               demand: 45,  resale: 1250, tag: "pull" },
+                { name: "Autopilot Computer (HW3)",      demand: 70,  resale: 620,  tag: "refurb" },
+                { name: '15" Center Display',            demand: 90,  resale: 520,  tag: "refurb" },
+                { name: "Charge Port Assembly",          demand: 80,  resale: 260,  tag: "refurb" },
+                { name: "Glass Roof Panel",              demand: 60,  resale: 620,  tag: "pull" },
+                { name: "Aluminum Fender",               demand: 70,  resale: 310,  tag: "pull" },
+                { name: 'Alloy Wheel 19"',               demand: 120, resale: 255,  tag: "pull" },
+                { name: "Wiring Harness",                demand: 50,  resale: 410,  tag: "pull" },
+                { name: "LED Headlight Assembly",        demand: 85,  resale: 410,  tag: "refurb" }
+            ],
+            hybrid: [
+                { name: "Hybrid Battery Pack",           demand: 80,  resale: 920,  tag: "refurb" },
+                { name: "Inverter / DC-DC Converter",    demand: 70,  resale: 410,  tag: "refurb" },
+                { name: "Hybrid Transaxle",              demand: 50,  resale: 720,  tag: "pull" },
+                { name: "Catalytic Converter (Precious Metal)", demand: 120, resale: 720, tag: "core" },
+                { name: "LED Headlight Assembly",        demand: 150, resale: 225,  tag: "refurb" },
+                { name: "Nav / Head Unit",               demand: 90,  resale: 255,  tag: "refurb" },
+                { name: "ABS Actuator",                  demand: 70,  resale: 305,  tag: "refurb" },
+                { name: "Alloy Wheel",                   demand: 130, resale: 135,  tag: "pull" },
+                { name: "12V Battery",                   demand: 100, resale: 125,  tag: "refurb" }
+            ]
+        };
+
+        const TAG_LABEL = { refurb: "Refurb", pull: "Pull", core: "Core" };
+
+        // Per-make multipliers: how hot that make's used parts are (demand) and
+        // what they resell for (value). Trucks, EVs and popular models run higher.
+        const MAKE_FACTORS = {
+            "FORD F-150":            { demand: 1.25, value: 1.15 },
+            "CHEVROLET SILVERADO":   { demand: 1.20, value: 1.10 },
+            "RAM 1500":              { demand: 1.20, value: 1.10 },
+            "TOYOTA CAMRY":          { demand: 1.15, value: 1.00 },
+            "HONDA CIVIC":           { demand: 1.10, value: 0.95 },
+            "TOYOTA COROLLA":        { demand: 1.10, value: 1.00 },
+            "HONDA ACCORD":          { demand: 1.10, value: 1.00 },
+            "NISSAN ALTIMA":         { demand: 1.00, value: 0.90 },
+            "CHEVROLET MALIBU":      { demand: 0.95, value: 0.85 },
+            "NISSAN SENTRA":         { demand: 0.95, value: 0.85 },
+            "FORD FUSION":           { demand: 0.90, value: 0.85 },
+            "HYUNDAI ELANTRA":       { demand: 1.00, value: 0.90 },
+            "HONDA CR-V":            { demand: 1.15, value: 1.05 },
+            "JEEP GRAND CHEROKEE":   { demand: 1.10, value: 1.10 },
+            "SUBARU OUTBACK":        { demand: 1.05, value: 1.05 },
+            "FORD ESCAPE":           { demand: 1.00, value: 0.95 },
+            "KIA TELLURIDE":         { demand: 1.20, value: 1.15 },
+            "TESLA MODEL Y":         { demand: 1.10, value: 1.50 },
+            "TOYOTA PRIUS":          { demand: 1.05, value: 1.00 }
+        };
+
+        // Signature parts unique to specific models (merged into the class list).
+        const MAKE_SIGNATURE = {
+            "KIA TELLURIDE":       [{ name: "Panoramic Sunroof Glass", demand: 60, resale: 550, tag: "pull" }, { name: "Blind-Spot Mirror", demand: 90, resale: 180, tag: "refurb" }],
+            "JEEP GRAND CHEROKEE": [{ name: "Air Suspension Strut (Quadra-Lift)", demand: 80, resale: 380, tag: "refurb" }, { name: "Uconnect Module", demand: 75, resale: 300, tag: "refurb" }],
+            "SUBARU OUTBACK":      [{ name: "EyeSight Camera Module", demand: 70, resale: 340, tag: "refurb" }, { name: "CVT Transmission", demand: 55, resale: 1300, tag: "pull" }],
+            "TESLA MODEL Y":       [{ name: "MCU / Infotainment Board", demand: 65, resale: 480, tag: "refurb" }, { name: "Frunk / Liftgate", demand: 55, resale: 600, tag: "pull" }],
+            "FORD F-150":          [{ name: "Pro Power Onboard Inverter", demand: 50, resale: 500, tag: "refurb" }, { name: "Tailgate Step", demand: 70, resale: 220, tag: "pull" }],
+            "TOYOTA PRIUS":        [{ name: "ABS Actuator (Skid Control)", demand: 70, resale: 320, tag: "refurb" }]
         };
 
         function classify(make) {
@@ -897,25 +1080,68 @@
             return Object.entries(agg).sort((a, b) => b[1] - a[1]);
         }
 
+        function usedPartsForMake(make, cls) {
+            const base = (USED_PARTS[cls] || []).slice();
+            if (MAKE_SIGNATURE[make]) base.push(...MAKE_SIGNATURE[make]);
+            return base;
+        }
+
+        function buildUsedOverview() {
+            const map = {};
+            Object.values(USED_PARTS).forEach(list => list.forEach(p => {
+                if (!map[p.name]) map[p.name] = { name: p.name, demand: p.demand, resale: p.resale, tag: p.tag };
+                else {
+                    map[p.name].demand += p.demand;
+                    map[p.name].resale = Math.max(map[p.name].resale, p.resale);
+                }
+            }));
+            return Object.values(map).sort((a, b) => b.demand - a.demand);
+        }
+
+        const USED_OVERVIEW = buildUsedOverview();
+
+        function initLiveDemand() {
+            liveDemand = {};
+            const makes = [...new Set(TEXAS_DATA.map(d => d.make))];
+            makes.forEach(make => {
+                const cls = classify(make);
+                const f = MAKE_FACTORS[make] || { demand: 1, value: 1 };
+                usedPartsForMake(make, cls).forEach(p => {
+                    liveDemand[make + '||' + p.name] = Math.round(p.demand * f.demand);
+                });
+            });
+        }
+
         function renderVehicleParts() {
             const top = aggregateByMake(TEXAS_DATA, minYear, maxYear).slice(0, 8);
-            const nationalTop = Object.entries(liveWeekly).sort((a, b) => b[1] - a[1])[0][0];
             const grid = document.getElementById('vehiclePartsGrid');
             grid.innerHTML = top.map(([make]) => {
                 const cls = classify(make);
-                const parts = (CLASS_PARTS[cls] || CLASS_PARTS.sedan)
-                    .map(p => ({ p, s: liveWeekly[p] || 0 }))
-                    .sort((a, b) => b.s - a.s)
-                    .slice(0, 3);
-                const items = parts.map((it, i) => {
-                    const hot = i === 0 ? " vp-hot" : "";
-                    const flame = it.p === nationalTop ? " 🔥" : "";
-                    return `<li class="${hot.trim()}"><span class="vp-part">${it.p}${flame}</span>` +
-                           `<span class="vp-count">${it.s.toLocaleString()}</span></li>`;
+                const f = MAKE_FACTORS[make] || { demand: 1, value: 1 };
+                const parts = usedPartsForMake(make, cls)
+                    .map(p => {
+                        const key = make + '||' + p.name;
+                        const demand = liveDemand[key] != null ? liveDemand[key] : Math.round(p.demand * f.demand);
+                        const resale = Math.round(p.resale * f.value);
+                        return { name: p.name, tag: p.tag, demand, resale };
+                    })
+                    .sort((a, b) => b.demand - a.demand)
+                    .slice(0, 6);
+                const estValue = parts.reduce((s, p) => s + p.resale, 0);
+                const maxResale = Math.max(...parts.map(p => p.resale));
+                const items = parts.map((p, i) => {
+                    const hot = i === 0 ? ' vp-hot' : '';
+                    const valHi = p.resale === maxResale ? ' vp-valhi' : '';
+                    return `<li class="${hot.trim()}">` +
+                           `<span class="vp-left"><span class="vp-part">${p.name}</span>` +
+                           `<span class="vp-tag tag-${p.tag}">${TAG_LABEL[p.tag]}</span></span>` +
+                           `<span class="vp-right"><span class="vp-demand">${p.demand}</span>` +
+                           `<span class="vp-resale${valHi}">$${p.resale.toLocaleString()}</span></span></li>`;
                 }).join('');
                 return `<div class="vp-card">` +
                        `<div class="vp-head"><span class="vp-make">${make}</span>` +
                        `<span class="vp-class">${CLASS_LABEL[cls]}</span></div>` +
+                       `<div class="vp-value">Est. part-out value: <span>$${estValue.toLocaleString()}</span></div>` +
                        `<ul class="vp-list">${items}</ul></div>`;
             }).join('');
         }
@@ -927,6 +1153,7 @@
             initLiveWeekly();
             updateWeeklyStats();
             renderFeed();
+            initLiveDemand();
 
             document.getElementById('yearSelect').addEventListener('change', updateYearFilter);
             setInterval(liveTick, 2000);
