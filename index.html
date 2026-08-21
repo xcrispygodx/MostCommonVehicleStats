@@ -192,6 +192,210 @@
             cursor: pointer;
             min-width: 200px;
         }
+
+        .live-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .live-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .live-header h2 {
+            color: #1e3c72;
+            font-size: 1.7em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .live-sub {
+            color: #888;
+            font-size: 0.95em;
+            margin-top: 6px;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-size: 0.55em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #a5d6a7;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            background: #2e7d32;
+            border-radius: 50%;
+            animation: pulse 1.4s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(46, 125, 50, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+        }
+
+        .live-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .live-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feed-card {
+            background: #f7f9fc;
+            border: 1px solid #e3e9f2;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .feed-card h2 {
+            color: #1e3c72;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .live-feed {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .live-feed li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border-radius: 8px;
+            padding: 12px 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            animation: slideIn 0.35s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feed-part {
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .feed-qty {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .feed-time {
+            color: #999;
+            font-size: 0.85em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .vehicle-parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .vp-card {
+            background: #f7f9fc;
+            border: 1px solid #e3e9f2;
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .vp-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e3e9f2;
+        }
+
+        .vp-make {
+            font-weight: 700;
+            color: #1e3c72;
+            font-size: 1.05em;
+        }
+
+        .vp-class {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2a5298;
+            background: #e7eefb;
+            padding: 3px 9px;
+            border-radius: 12px;
+        }
+
+        .vp-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .vp-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.95em;
+        }
+
+        .vp-list li.vp-hot {
+            background: #fff4e5;
+            border: 1px solid #ffcc80;
+        }
+
+        .vp-part {
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vp-hot .vp-part::before {
+            content: "🔥";
+            font-size: 0.9em;
+        }
+
+        .vp-count {
+            color: #1e3c72;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
     </style>
 </head>
 <body>
@@ -223,16 +427,7 @@
         
         <div class="year-filter">
             <h3>Filter by Year</h3>
-            <select id="yearSelect" onchange="updateYearFilter()">
-                <option value="all">All Years (2018-2024)</option>
-                <option value="2018">2018</option>
-                <option value="2019">2019</option>
-                <option value="2020">2020</option>
-                <option value="2021">2021</option>
-                <option value="2022">2022</option>
-                <option value="2023">2023</option>
-                <option value="2024">2024</option>
-            </select>
+            <select id="yearSelect"></select>
         </div>
         
         <div class="controls">
@@ -259,76 +454,106 @@
                 </div>
             </div>
         </div>
+
+        <div class="live-section">
+            <div class="live-header">
+                <h2>Top Auto Part Sales &mdash; This Week <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
+                <p class="live-sub">Simulated real-time feed of eBay completed part listings</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Weekly Sales Total</h3>
+                    <p class="value" id="weeklyTotal">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Top Part This Week</h3>
+                    <p class="value" id="weeklyTop">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Sales Rate</h3>
+                    <p class="value" id="weeklyRate">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Last Sale</h3>
+                    <p class="value" id="weeklyLast">-</p>
+                </div>
+            </div>
+
+            <div class="live-grid" style="margin-top: 30px;">
+                <div class="chart-card">
+                    <h2>Live Weekly Part Sales</h2>
+                    <div class="chart-container">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <h2>Live Sales Feed</h2>
+                    <ul id="liveFeed" class="live-feed"></ul>
+                </div>
+            </div>
+        </div>
         
+        <div class="live-section">
+            <div class="live-header">
+                <h2>High-Demand Used Parts by Vehicle <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
+                <p class="live-sub">eBay used-part demand matched to the top vehicles in the selected year range &mdash; updates as demand spikes</p>
+            </div>
+            <div id="vehiclePartsGrid" class="vehicle-parts-grid"></div>
+        </div>
+
         <footer>
             <p>Data sourced from TxDMV Open Data Portal and eBay Completed Listings</p>
         </footer>
     </div>
 
     <script>
-        const TEXAS_DATA = [
-            { make: "FORD F-150", year: 2018, count: 38420 },
-            { make: "CHEVROLET SILVERADO", year: 2018, count: 32100 },
-            { make: "TOYOTA CAMRY", year: 2018, count: 28500 },
-            { make: "HONDA CIVIC", year: 2018, count: 26200 },
-            { make: "RAM 1500", year: 2018, count: 23400 },
-            { make: "FORD F-150", year: 2019, count: 41200 },
-            { make: "CHEVROLET SILVERADO", year: 2019, count: 35600 },
-            { make: "TOYOTA CAMRY", year: 2019, count: 30800 },
-            { make: "HONDA CIVIC", year: 2019, count: 28400 },
-            { make: "RAM 1500", year: 2019, count: 25100 },
-            { make: "FORD F-150", year: 2020, count: 43500 },
-            { make: "CHEVROLET SILVERADO", year: 2020, count: 36800 },
-            { make: "TOYOTA CAMRY", year: 2020, count: 31600 },
-            { make: "HONDA CIVIC", year: 2020, count: 29100 },
-            { make: "RAM 1500", year: 2020, count: 26300 },
-            { make: "FORD F-150", year: 2021, count: 45230 },
-            { make: "CHEVROLET SILVERADO", year: 2021, count: 38100 },
-            { make: "TOYOTA CAMRY", year: 2021, count: 32450 },
-            { make: "HONDA CIVIC", year: 2021, count: 29800 },
-            { make: "RAM 1500", year: 2021, count: 27600 },
-            { make: "TOYOTA COROLLA", year: 2021, count: 24500 },
-            { make: "HONDA ACCORD", year: 2021, count: 23100 },
-            { make: "NISSAN ALTIMA", year: 2021, count: 19800 },
-            { make: "CHEVROLET MALIBU", year: 2021, count: 18400 },
-            { make: "FORD ESCAPE", year: 2021, count: 17200 },
-            { make: "JEEP GRAND CHEROKEE", year: 2021, count: 16800 },
-            { make: "HYUNDAI ELANTRA", year: 2021, count: 15600 },
-            { make: "SUBARU OUTBACK", year: 2021, count: 14200 },
-            { make: "KIA TELLURIDE", year: 2021, count: 13800 },
-            { make: "TOYOTA RAV4", year: 2021, count: 13500 },
-            { make: "FORD F-150", year: 2022, count: 46800 },
-            { make: "CHEVROLET SILVERADO", year: 2022, count: 39500 },
-            { make: "TOYOTA CAMRY", year: 2022, count: 33200 },
-            { make: "HONDA CIVIC", year: 2022, count: 30500 },
-            { make: "RAM 1500", year: 2022, count: 28100 },
-            { make: "TOYOTA COROLLA", year: 2022, count: 25200 },
-            { make: "HONDA ACCORD", year: 2022, count: 23800 },
-            { make: "NISSAN ALTIMA", year: 2022, count: 20200 },
-            { make: "CHEVROLET MALIBU", year: 2022, count: 18700 },
-            { make: "FORD ESCAPE", year: 2022, count: 17500 },
-            { make: "FORD F-150", year: 2023, count: 47100 },
-            { make: "CHEVROLET SILVERADO", year: 2023, count: 40200 },
-            { make: "TOYOTA CAMRY", year: 2023, count: 33800 },
-            { make: "HONDA CIVIC", year: 2023, count: 31000 },
-            { make: "RAM 1500", year: 2023, count: 28600 },
-            { make: "TOYOTA COROLLA", year: 2023, count: 25400 },
-            { make: "HONDA ACCORD", year: 2023, count: 24100 },
-            { make: "TESLA MODEL Y", year: 2023, count: 22500 },
-            { make: "NISSAN ALTIMA", year: 2023, count: 20500 },
-            { make: "CHEVROLET MALIBU", year: 2023, count: 18900 },
-            { make: "FORD F-150", year: 2024, count: 47500 },
-            { make: "CHEVROLET SILVERADO", year: 2024, count: 40800 },
-            { make: "TOYOTA CAMRY", year: 2024, count: 34100 },
-            { make: "HONDA CIVIC", year: 2024, count: 31500 },
-            { make: "RAM 1500", year: 2024, count: 29200 },
-            { make: "TOYOTA COROLLA", year: 2024, count: 25800 },
-            { make: "HONDA ACCORD", year: 2024, count: 24500 },
-            { make: "TESLA MODEL Y", year: 2024, count: 24800 },
-            { make: "NISSAN ALTIMA", year: 2024, count: 20800 },
-            { make: "CHEVROLET MALIBU", year: 2024, count: 19100 }
+        // ----- Deterministic synthetic Texas registration data (1999-2024) -----
+        // Each model grows from its debut year. This is "created" data, not pulled
+        // from a live source, so the historical figures stay fixed between loads.
+        const MAKE_MODELS = [
+            { make: "FORD F-150",            debut: 1999, base: 18000, growth: 1.035 },
+            { make: "CHEVROLET SILVERADO",   debut: 1999, base: 15000, growth: 1.036 },
+            { make: "TOYOTA CAMRY",          debut: 1999, base: 13000, growth: 1.030 },
+            { make: "HONDA CIVIC",           debut: 1999, base: 12500, growth: 1.030 },
+            { make: "RAM 1500",              debut: 1999, base: 11000, growth: 1.038 },
+            { make: "TOYOTA COROLLA",        debut: 1999, base: 11000, growth: 1.034 },
+            { make: "HONDA ACCORD",          debut: 1999, base: 10000, growth: 1.030 },
+            { make: "NISSAN ALTIMA",         debut: 1999, base: 8000,  growth: 1.034 },
+            { make: "CHEVROLET MALIBU",      debut: 1999, base: 7000,  growth: 1.030 },
+            { make: "JEEP GRAND CHEROKEE",   debut: 1999, base: 6000,  growth: 1.028 },
+            { make: "HONDA CR-V",            debut: 1999, base: 5500,  growth: 1.050 },
+            { make: "NISSAN SENTRA",         debut: 1999, base: 6000,  growth: 1.030 },
+            { make: "FORD ESCAPE",           debut: 2001, base: 4000,  growth: 1.060 },
+            { make: "TOYOTA PRIUS",          debut: 2001, base: 2500,  growth: 1.058 },
+            { make: "HYUNDAI ELANTRA",       debut: 2001, base: 3500,  growth: 1.062 },
+            { make: "SUBARU OUTBACK",        debut: 2000, base: 3000,  growth: 1.058 },
+            { make: "FORD FUSION",           debut: 2006, base: 3000,  growth: 1.050, end: 2020 },
+            { make: "KIA TELLURIDE",         debut: 2020, base: 1500,  growth: 1.180 },
+            { make: "TESLA MODEL Y",         debut: 2020, base: 1200,  growth: 1.240 }
         ];
-        
+
+        function pseudo(a, b) {
+            const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+            return v - Math.floor(v);
+        }
+
+        function generateTexasData() {
+            const data = [];
+            MAKE_MODELS.forEach((m, idx) => {
+                const end = m.end || 2024;
+                for (let y = m.debut; y <= end; y++) {
+                    const age = y - m.debut;
+                    const trend = m.base * Math.pow(m.growth, age);
+                    const noise = 0.85 + 0.30 * pseudo(idx + 1, y);
+                    data.push({ make: m.make, year: y, count: Math.round(trend * noise) });
+                }
+            });
+            return data;
+        }
+
+        const TEXAS_DATA = generateTexasData();
+
         const EBAY_DATA = {
             "Brake Pads": 15420,
             "Oil Filters": 12800,
@@ -350,8 +575,9 @@
         let txChart = null;
         let ebayChart = null;
         let currentChartType = 'bar';
-        let minYear = 2018;
-        let maxYear = 2024;
+        const ALL_YEARS = [...new Set(TEXAS_DATA.map(d => d.year))].sort((a, b) => a - b);
+        let minYear = ALL_YEARS[0];
+        let maxYear = ALL_YEARS[ALL_YEARS.length - 1];
 
         function getGradientColors(ctx, count) {
             const gradient = ctx.createLinearGradient(0, 0, 0, 400);
@@ -493,14 +719,15 @@
         function updateYearFilter() {
             const year = document.getElementById('yearSelect').value;
             if (year === 'all') {
-                minYear = 2018;
-                maxYear = 2024;
+                minYear = ALL_YEARS[0];
+                maxYear = ALL_YEARS[ALL_YEARS.length - 1];
             } else {
                 minYear = parseInt(year);
                 maxYear = parseInt(year);
             }
             initCharts();
             updateStats();
+            renderVehicleParts();
         }
 
         function changeChartType(type) {
@@ -519,11 +746,190 @@
             }, 500);
         }
 
+        function populateYearOptions() {
+            const sel = document.getElementById('yearSelect');
+            sel.innerHTML = '';
+            const allOpt = document.createElement('option');
+            allOpt.value = 'all';
+            allOpt.textContent = `All Years (${ALL_YEARS[0]}-${ALL_YEARS[ALL_YEARS.length - 1]})`;
+            sel.appendChild(allOpt);
+            ALL_YEARS.forEach(y => {
+                const o = document.createElement('option');
+                o.value = y;
+                o.textContent = y;
+                sel.appendChild(o);
+            });
+        }
+
+        // ----- Live weekly auto-parts section (simulated real-time feed) -----
+        let weeklyChart = null;
+        let liveWeekly = {};
+        let liveEvents = [];
+        let weeklySalesTotal = 0;
+        let sessionStart = Date.now();
+
+        function topWeekly() {
+            const entries = Object.entries(liveWeekly).sort((a, b) => b[1] - a[1]).slice(0, 12);
+            return {
+                labels: entries.map(e => e[0]),
+                values: entries.map(e => e[1])
+            };
+        }
+
+        function initLiveWeekly() {
+            liveWeekly = Object.assign({}, EBAY_DATA);
+            weeklySalesTotal = Object.values(liveWeekly).reduce((a, b) => a + b, 0);
+            const ctx = document.getElementById('weeklyChart').getContext('2d');
+            const { labels, values } = topWeekly();
+            weeklyChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Units sold this week',
+                        data: values,
+                        backgroundColor: getGradientColors(ctx, values.length),
+                        borderColor: 'rgba(30, 60, 114, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 60, 114, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 13 },
+                            bodyFont: { size: 12 }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            ticks: { callback: v => v.toLocaleString() }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function updateWeeklyChart() {
+            const { labels, values } = topWeekly();
+            weeklyChart.data.labels = labels;
+            weeklyChart.data.datasets[0].data = values;
+            weeklyChart.data.datasets[0].backgroundColor = getGradientColors(weeklyChart.ctx, values.length);
+            weeklyChart.update();
+        }
+
+        function renderFeed() {
+            const ul = document.getElementById('liveFeed');
+            ul.innerHTML = liveEvents.map(e =>
+                `<li><span class="feed-part">${e.part}</span>` +
+                `<span class="feed-qty">+${e.qty}</span>` +
+                `<span class="feed-time">${e.time.toLocaleTimeString()}</span></li>`
+            ).join('');
+        }
+
+        function updateWeeklyStats() {
+            document.getElementById('weeklyTotal').textContent = weeklySalesTotal.toLocaleString();
+            const top = Object.entries(liveWeekly).sort((a, b) => b[1] - a[1])[0];
+            document.getElementById('weeklyTop').textContent = top[0];
+            const mins = Math.max((Date.now() - sessionStart) / 60000, 1 / 60);
+            document.getElementById('weeklyRate').textContent = (weeklySalesTotal / mins).toFixed(0) + '/min';
+            if (liveEvents.length) {
+                document.getElementById('weeklyLast').textContent =
+                    liveEvents[0].part + ' @ ' + liveEvents[0].time.toLocaleTimeString();
+            }
+        }
+
+        function liveTick() {
+            const parts = Object.keys(liveWeekly);
+            const events = [];
+            const n = 2 + Math.floor(Math.random() * 4);
+            for (let i = 0; i < n; i++) {
+                const part = parts[Math.floor(Math.random() * parts.length)];
+                const qty = 1 + Math.floor(Math.random() * 6);
+                liveWeekly[part] += qty;
+                weeklySalesTotal += qty;
+                events.push({ part, qty, time: new Date() });
+            }
+            liveEvents = events.concat(liveEvents).slice(0, 8);
+            updateWeeklyChart();
+            renderFeed();
+            updateWeeklyStats();
+            renderVehicleParts();
+        }
+
+        // ----- Cross-reference: match live eBay part demand to dataset vehicles -----
+        const VEHICLE_CLASS = {
+            "FORD F-150": "truck", "CHEVROLET SILVERADO": "truck", "RAM 1500": "truck",
+            "TOYOTA CAMRY": "sedan", "HONDA CIVIC": "sedan", "TOYOTA COROLLA": "sedan",
+            "HONDA ACCORD": "sedan", "NISSAN ALTIMA": "sedan", "CHEVROLET MALIBU": "sedan",
+            "NISSAN SENTRA": "sedan", "FORD FUSION": "sedan", "HYUNDAI ELANTRA": "sedan",
+            "HONDA CR-V": "suv", "JEEP GRAND CHEROKEE": "suv", "SUBARU OUTBACK": "suv",
+            "FORD ESCAPE": "suv", "KIA TELLURIDE": "suv",
+            "TESLA MODEL Y": "ev",
+            "TOYOTA PRIUS": "hybrid"
+        };
+
+        const CLASS_LABEL = { truck: "Truck", sedan: "Sedan", suv: "SUV", ev: "EV", hybrid: "Hybrid" };
+
+        const CLASS_PARTS = {
+            truck:  ["Brake Pads", "Brake Rotors", "Tires", "Oil Filters", "Air Filters", "Suspension Parts", "Car Batteries", "Alternators", "Spark Plugs", "Radiators", "Catalytic Converters", "Water Pumps", "Transmission Parts", "Engine Parts", "Wiper Blades"],
+            sedan:  ["Brake Pads", "Oil Filters", "Air Filters", "Spark Plugs", "Car Batteries", "Tires", "Brake Rotors", "Alternators", "Radiators", "Catalytic Converters", "Wiper Blades", "Water Pumps", "Engine Parts"],
+            suv:    ["Brake Pads", "Tires", "Oil Filters", "Air Filters", "Brake Rotors", "Suspension Parts", "Car Batteries", "Spark Plugs", "Wiper Blades", "Radiators", "Alternators"],
+            ev:     ["Car Batteries", "Suspension Parts", "Brake Pads", "Tires", "Wiper Blades", "Air Filters"],
+            hybrid: ["Car Batteries", "Brake Pads", "Air Filters", "Oil Filters", "Spark Plugs", "Radiators", "Wiper Blades"]
+        };
+
+        function classify(make) {
+            return VEHICLE_CLASS[make] || "sedan";
+        }
+
+        function aggregateByMake(data, yMin, yMax) {
+            const agg = {};
+            data.filter(d => d.year >= yMin && d.year <= yMax)
+                .forEach(d => { agg[d.make] = (agg[d.make] || 0) + d.count; });
+            return Object.entries(agg).sort((a, b) => b[1] - a[1]);
+        }
+
+        function renderVehicleParts() {
+            const top = aggregateByMake(TEXAS_DATA, minYear, maxYear).slice(0, 8);
+            const nationalTop = Object.entries(liveWeekly).sort((a, b) => b[1] - a[1])[0][0];
+            const grid = document.getElementById('vehiclePartsGrid');
+            grid.innerHTML = top.map(([make]) => {
+                const cls = classify(make);
+                const parts = (CLASS_PARTS[cls] || CLASS_PARTS.sedan)
+                    .map(p => ({ p, s: liveWeekly[p] || 0 }))
+                    .sort((a, b) => b.s - a.s)
+                    .slice(0, 3);
+                const items = parts.map((it, i) => {
+                    const hot = i === 0 ? " vp-hot" : "";
+                    const flame = it.p === nationalTop ? " 🔥" : "";
+                    return `<li class="${hot.trim()}"><span class="vp-part">${it.p}${flame}</span>` +
+                           `<span class="vp-count">${it.s.toLocaleString()}</span></li>`;
+                }).join('');
+                return `<div class="vp-card">` +
+                       `<div class="vp-head"><span class="vp-make">${make}</span>` +
+                       `<span class="vp-class">${CLASS_LABEL[cls]}</span></div>` +
+                       `<ul class="vp-list">${items}</ul></div>`;
+            }).join('');
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            populateYearOptions();
             initCharts();
             updateStats();
-            
+            initLiveWeekly();
+            updateWeeklyStats();
+            renderFeed();
+
             document.getElementById('yearSelect').addEventListener('change', updateYearFilter);
+            setInterval(liveTick, 2000);
         });
     </script>
 </body>
