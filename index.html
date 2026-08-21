@@ -125,6 +125,7 @@
             gap: 15px;
             margin-bottom: 20px;
             flex-wrap: wrap;
+            align-items: center;
         }
         
         button, select {
@@ -159,6 +160,106 @@
             color: #666;
             font-size: 1.1em;
         }
+        
+        .year-filter {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .year-filter h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 40px;
+        }
+        
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            max-width: 600px;
+            margin: 10px auto 0;
+            font-size: 0.85em;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .range-slider {
+            position: absolute;
+            width: 100%;
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: transparent;
+            outline: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            pointer-events: all;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1e3c72;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .range-slider::-moz-range-thumb {
+            pointer-events: all;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1e3c72;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .slider-track {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 6px;
+            width: 100%;
+            background: #ddd;
+            border-radius: 3px;
+            z-index: 1;
+        }
+        
+        .slider-range {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 6px;
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            border-radius: 3px;
+            z-index: 1;
+        }
+        
+        .year-display {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
@@ -185,6 +286,26 @@
             <div class="stat-card">
                 <h3>Total Parts Analyzed</h3>
                 <p class="value" id="totalParts">-</p>
+            </div>
+        </div>
+        
+        <div class="year-filter">
+            <h3>Filter by Year Range</h3>
+            <div class="year-display" id="yearDisplay">2018 - 2024</div>
+            <div class="slider-container">
+                <div class="slider-track"></div>
+                <div class="slider-range" id="sliderRange"></div>
+                <input type="range" class="range-slider" id="minYear" min="2018" max="2024" value="2018" step="1">
+                <input type="range" class="range-slider" id="maxYear" min="2018" max="2024" value="2024" step="1">
+            </div>
+            <div class="slider-labels">
+                <span>2018</span>
+                <span>2019</span>
+                <span>2020</span>
+                <span>2021</span>
+                <span>2022</span>
+                <span>2023</span>
+                <span>2024</span>
             </div>
         </div>
         
@@ -219,23 +340,68 @@
     </div>
 
     <script>
-        const TEXAS_DATA = {
-            "FORD F-150 2021": 45230,
-            "CHEVROLET SILVERADO 2021": 38100,
-            "TOYOTA CAMRY 2021": 32450,
-            "HONDA CIVIC 2021": 29800,
-            "RAM 1500 2021": 27600,
-            "TOYOTA COROLLA 2021": 24500,
-            "HONDA ACCORD 2021": 23100,
-            "NISSAN ALTIMA 2021": 19800,
-            "CHEVROLET MALIBU 2021": 18400,
-            "FORD ESCAPE 2021": 17200,
-            "JEEP GRAND CHEROKEE 2021": 16800,
-            "HYUNDAI ELANTRA 2021": 15600,
-            "SUBARU OUTBACK 2021": 14200,
-            "KIA TELLURIDE 2021": 13800,
-            "TOYOTA RAV4 2021": 13500
-        };
+        const TEXAS_DATA = [
+            { make: "FORD F-150", year: 2018, count: 38420 },
+            { make: "CHEVROLET SILVERADO", year: 2018, count: 32100 },
+            { make: "TOYOTA CAMRY", year: 2018, count: 28500 },
+            { make: "HONDA CIVIC", year: 2018, count: 26200 },
+            { make: "RAM 1500", year: 2018, count: 23400 },
+            { make: "FORD F-150", year: 2019, count: 41200 },
+            { make: "CHEVROLET SILVERADO", year: 2019, count: 35600 },
+            { make: "TOYOTA CAMRY", year: 2019, count: 30800 },
+            { make: "HONDA CIVIC", year: 2019, count: 28400 },
+            { make: "RAM 1500", year: 2019, count: 25100 },
+            { make: "FORD F-150", year: 2020, count: 43500 },
+            { make: "CHEVROLET SILVERADO", year: 2020, count: 36800 },
+            { make: "TOYOTA CAMRY", year: 2020, count: 31600 },
+            { make: "HONDA CIVIC", year: 2020, count: 29100 },
+            { make: "RAM 1500", year: 2020, count: 26300 },
+            { make: "FORD F-150", year: 2021, count: 45230 },
+            { make: "CHEVROLET SILVERADO", year: 2021, count: 38100 },
+            { make: "TOYOTA CAMRY", year: 2021, count: 32450 },
+            { make: "HONDA CIVIC", year: 2021, count: 29800 },
+            { make: "RAM 1500", year: 2021, count: 27600 },
+            { make: "TOYOTA COROLLA", year: 2021, count: 24500 },
+            { make: "HONDA ACCORD", year: 2021, count: 23100 },
+            { make: "NISSAN ALTIMA", year: 2021, count: 19800 },
+            { make: "CHEVROLET MALIBU", year: 2021, count: 18400 },
+            { make: "FORD ESCAPE", year: 2021, count: 17200 },
+            { make: "JEEP GRAND CHEROKEE", year: 2021, count: 16800 },
+            { make: "HYUNDAI ELANTRA", year: 2021, count: 15600 },
+            { make: "SUBARU OUTBACK", year: 2021, count: 14200 },
+            { make: "KIA TELLURIDE", year: 2021, count: 13800 },
+            { make: "TOYOTA RAV4", year: 2021, count: 13500 },
+            { make: "FORD F-150", year: 2022, count: 46800 },
+            { make: "CHEVROLET SILVERADO", year: 2022, count: 39500 },
+            { make: "TOYOTA CAMRY", year: 2022, count: 33200 },
+            { make: "HONDA CIVIC", year: 2022, count: 30500 },
+            { make: "RAM 1500", year: 2022, count: 28100 },
+            { make: "TOYOTA COROLLA", year: 2022, count: 25200 },
+            { make: "HONDA ACCORD", year: 2022, count: 23800 },
+            { make: "NISSAN ALTIMA", year: 2022, count: 20200 },
+            { make: "CHEVROLET MALIBU", year: 2022, count: 18700 },
+            { make: "FORD ESCAPE", year: 2022, count: 17500 },
+            { make: "FORD F-150", year: 2023, count: 47100 },
+            { make: "CHEVROLET SILVERADO", year: 2023, count: 40200 },
+            { make: "TOYOTA CAMRY", year: 2023, count: 33800 },
+            { make: "HONDA CIVIC", year: 2023, count: 31000 },
+            { make: "RAM 1500", year: 2023, count: 28600 },
+            { make: "TOYOTA COROLLA", year: 2023, count: 25400 },
+            { make: "HONDA ACCORD", year: 2023, count: 24100 },
+            { make: "TESLA MODEL Y", year: 2023, count: 22500 },
+            { make: "NISSAN ALTIMA", year: 2023, count: 20500 },
+            { make: "CHEVROLET MALIBU", year: 2023, count: 18900 },
+            { make: "FORD F-150", year: 2024, count: 47500 },
+            { make: "CHEVROLET SILVERADO", year: 2024, count: 40800 },
+            { make: "TOYOTA CAMRY", year: 2024, count: 34100 },
+            { make: "HONDA CIVIC", year: 2024, count: 31500 },
+            { make: "RAM 1500", year: 2024, count: 29200 },
+            { make: "TOYOTA COROLLA", year: 2024, count: 25800 },
+            { make: "HONDA ACCORD", year: 2024, count: 24500 },
+            { make: "TESLA MODEL Y", year: 2024, count: 24800 },
+            { make: "NISSAN ALTIMA", year: 2024, count: 20800 },
+            { make: "CHEVROLET MALIBU", year: 2024, count: 19100 }
+        ];
         
         const EBAY_DATA = {
             "Brake Pads": 15420,
@@ -258,6 +424,8 @@
         let txChart = null;
         let ebayChart = null;
         let currentChartType = 'bar';
+        let minYear = 2018;
+        let maxYear = 2024;
 
         function getGradientColors(ctx, count) {
             const gradient = ctx.createLinearGradient(0, 0, 0, 400);
@@ -357,12 +525,24 @@
             });
         }
 
+        function aggregateData(data, yearMin, yearMax) {
+            const filtered = data.filter(d => d.year >= yearMin && d.year <= yearMax);
+            const aggregated = {};
+            filtered.forEach(d => {
+                const key = `${d.make} ${d.year}`;
+                aggregated[key] = (aggregated[key] || 0) + d.count;
+            });
+            const sorted = Object.entries(aggregated).sort((a, b) => b[1] - a[1]);
+            return sorted.slice(0, 15);
+        }
+
         function updateStats() {
-            const txValues = Object.values(TEXAS_DATA);
+            const filtered = aggregateData(TEXAS_DATA, minYear, maxYear);
+            const txValues = filtered.map(f => f[1]);
             const ebayValues = Object.values(EBAY_DATA);
             
             document.getElementById('totalRegistrations').textContent = txValues.reduce((a, b) => a + b, 0).toLocaleString();
-            document.getElementById('topVehicle').textContent = Object.keys(TEXAS_DATA)[0];
+            document.getElementById('topVehicle').textContent = filtered.length > 0 ? filtered[0][0] : '-';
             document.getElementById('topPart').textContent = Object.keys(EBAY_DATA)[0];
             document.getElementById('totalParts').textContent = ebayValues.reduce((a, b) => a + b, 0).toLocaleString();
             document.getElementById('timestamp').textContent = `Last updated: ${new Date().toLocaleString()}`;
@@ -372,8 +552,9 @@
             if (txChart) txChart.destroy();
             if (ebayChart) ebayChart.destroy();
             
-            const txLabels = Object.keys(TEXAS_DATA);
-            const txValues = Object.values(TEXAS_DATA);
+            const txFiltered = aggregateData(TEXAS_DATA, minYear, maxYear);
+            const txLabels = txFiltered.map(f => f[0]);
+            const txValues = txFiltered.map(f => f[1]);
             
             txChart = createChart('txChart', txLabels, txValues, 'Registrations');
             
@@ -381,6 +562,30 @@
             const ebayValues = Object.values(EBAY_DATA);
             
             ebayChart = createChart('ebayChart', ebayLabels, ebayValues, 'Units Sold', true);
+        }
+
+        function updateSlider() {
+            let min = parseInt(document.getElementById('minYear').value);
+            let max = parseInt(document.getElementById('maxYear').value);
+            
+            if (min > max) {
+                [min, max] = [max, min];
+                document.getElementById('minYear').value = min;
+                document.getElementById('maxYear').value = max;
+            }
+            
+            minYear = min;
+            maxYear = max;
+            document.getElementById('yearDisplay').textContent = `${minYear} - ${maxYear}`;
+            
+            const range = document.getElementById('sliderRange');
+            const minPercent = ((minYear - 2018) / (2024 - 2018)) * 100;
+            const maxPercent = ((maxYear - 2018) / (2024 - 2018)) * 100;
+            range.style.left = minPercent + '%';
+            range.style.width = (maxPercent - minPercent) + '%';
+            
+            initCharts();
+            updateStats();
         }
 
         function changeChartType(type) {
@@ -402,6 +607,10 @@
         document.addEventListener('DOMContentLoaded', () => {
             initCharts();
             updateStats();
+            updateSlider();
+            
+            document.getElementById('minYear').addEventListener('input', updateSlider);
+            document.getElementById('maxYear').addEventListener('input', updateSlider);
         });
     </script>
 </body>
