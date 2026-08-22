@@ -4,15 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Texas Vehicle Registration & eBay Parts Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=MedievalSharp&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=MedievalSharp&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d0d2b;
+            background-image: 
+                radial-gradient(ellipse at top, #1a0b2e 0%, #0d0d2b 60%),
+                radial-gradient(ellipse at bottom, #2d1b4e 0%, #0d0d2b 60%);
             min-height: 100vh;
-            color: #333;
+            color: #e0d6c2;
             padding: 20px;
         }
         
@@ -24,30 +33,48 @@
         header {
             text-align: center;
             padding: 40px 20px;
-            background: rgba(255, 255, 255, 0.95);
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
             border-radius: 15px;
             margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.3),
+                inset 0 0 30px rgba(255, 215, 0, 0.1);
+            position: relative;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 11px;
+            pointer-events: none;
         }
         
         h1 {
+            font-family: 'Cinzel', 'MedievalSharp', serif;
             font-size: 2.5em;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(180deg, #ffd700 0%, #ffaa00 50%, #ff8c00 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
         }
         
         .subtitle {
+            font-family: 'Cinzel', serif;
             font-size: 1.1em;
-            color: #666;
+            color: #c9b896;
+            letter-spacing: 1px;
         }
         
         .timestamp {
             margin-top: 15px;
             font-size: 0.9em;
-            color: #888;
+            color: #8b7d6b;
         }
         
         .stats-grid {
@@ -58,30 +85,49 @@
         }
         
         .stat-card {
-            background: rgba(255, 255, 255, 0.95);
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             text-align: center;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 
+                0 0 15px rgba(255, 215, 0, 0.2),
+                inset 0 0 20px rgba(255, 215, 0, 0.05);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            pointer-events: none;
         }
         
         .stat-card:hover {
             transform: translateY(-5px);
+            box-shadow: 
+                0 0 25px rgba(255, 215, 0, 0.4),
+                inset 0 0 30px rgba(255, 215, 0, 0.1);
         }
         
         .stat-card h3 {
-            font-size: 0.9em;
-            color: #666;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85em;
+            color: #c9b896;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             margin-bottom: 10px;
         }
         
         .stat-card .value {
+            font-family: 'Cinzel', serif;
             font-size: 2em;
-            font-weight: bold;
-            color: #1e3c72;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
         }
         
         .charts-grid {
@@ -101,17 +147,33 @@
         }
         
         .chart-card {
-            background: rgba(255, 255, 255, 0.95);
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
             padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.2),
+                inset 0 0 30px rgba(255, 215, 0, 0.05);
+            position: relative;
+        }
+        
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            pointer-events: none;
         }
         
         .chart-card h2 {
+            font-family: 'Cinzel', serif;
             text-align: center;
-            color: #1e3c72;
+            color: #ffd700;
             margin-bottom: 20px;
-            font-size: 1.5em;
+            font-size: 1.4em;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
         }
         
         .chart-container {
@@ -129,43 +191,56 @@
         }
         
         button, select {
+            font-family: 'Cinzel', serif;
             padding: 12px 24px;
-            font-size: 16px;
+            font-size: 14px;
             cursor: pointer;
-            border: none;
+            border: 2px solid #ffd700;
             border-radius: 8px;
-            background: #1e3c72;
-            color: white;
+            background: linear-gradient(180deg, #2d1b4e 0%, #1a0b2e 100%);
+            color: #ffd700;
             transition: all 0.3s ease;
-            font-weight: 500;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
         }
         
         button:hover, select:hover {
-            background: #2a5298;
+            background: linear-gradient(180deg, #3d2b5c 0%, #2d1b4e 100%);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.4),
+                inset 0 0 15px rgba(255, 215, 0, 0.1);
         }
         
         footer {
             text-align: center;
             padding: 20px;
-            color: rgba(255, 255, 255, 0.8);
+            color: #8b7d6b;
             font-size: 0.9em;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
         }
         
         .loading {
             display: none;
             text-align: center;
             padding: 20px;
-            color: #666;
+            color: #ffd700;
             font-size: 1.1em;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
         }
         
         .year-filter {
-            background: rgba(255, 255, 255, 0.95);
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
             padding: 20px 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 
+                0 0 15px rgba(255, 215, 0, 0.2),
+                inset 0 0 20px rgba(255, 215, 0, 0.05);
             margin-bottom: 25px;
             text-align: center;
             display: flex;
@@ -173,32 +248,60 @@
             justify-content: center;
             gap: 15px;
             flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .year-filter::before {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            pointer-events: none;
         }
         
         .year-filter h3 {
-            color: #1e3c72;
+            font-family: 'Cinzel', serif;
+            color: #ffd700;
             margin: 0;
             font-size: 1.1em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
         
         .year-filter select {
+            font-family: 'Cinzel', serif;
             padding: 10px 20px;
-            font-size: 16px;
-            border: 2px solid #1e3c72;
+            font-size: 14px;
+            border: 2px solid #ffd700;
             border-radius: 8px;
-            background: white;
-            color: #1e3c72;
+            background: linear-gradient(180deg, #2d1b4e 0%, #1a0b2e 100%);
+            color: #ffd700;
             font-weight: 600;
             cursor: pointer;
             min-width: 200px;
+            letter-spacing: 1px;
         }
 
         .live-section {
-            background: rgba(255, 255, 255, 0.95);
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
             border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 
+                0 0 25px rgba(255, 215, 0, 0.25),
+                inset 0 0 40px rgba(255, 215, 0, 0.08);
             padding: 30px;
             margin-bottom: 30px;
+            position: relative;
+        }
+
+        .live-section::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 11px;
+            pointer-events: none;
         }
 
         .live-header {
@@ -207,47 +310,55 @@
         }
 
         .live-header h2 {
-            color: #1e3c72;
-            font-size: 1.7em;
+            font-family: 'Cinzel', serif;
+            color: #ffd700;
+            font-size: 1.6em;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
         }
 
         .live-sub {
-            color: #888;
+            color: #a89f91;
             font-size: 0.95em;
             margin-top: 6px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.5px;
         }
 
         .live-badge {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: #e8f5e9;
-            color: #1b5e20;
+            background: linear-gradient(180deg, #ffd700 0%, #ffaa00 100%);
+            color: #1a0b2e;
+            font-family: 'Cinzel', serif;
             font-size: 0.55em;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 1px;
             padding: 5px 12px;
             border-radius: 20px;
-            border: 1px solid #a5d6a7;
+            border: 1px solid #ff8c00;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
         }
 
         .live-dot {
             width: 9px;
             height: 9px;
-            background: #2e7d32;
+            background: #ff8c00;
             border-radius: 50%;
             animation: pulse 1.4s infinite;
+            box-shadow: 0 0 8px rgba(255, 140, 0, 0.8);
         }
 
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.6); }
-            70% { box-shadow: 0 0 0 8px rgba(46, 125, 50, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.8); }
+            70% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
         }
 
         .live-grid {
@@ -263,17 +374,32 @@
         }
 
         .feed-card {
-            background: #f7f9fc;
-            border: 1px solid #e3e9f2;
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
             border-radius: 12px;
             padding: 20px;
+            box-shadow: 
+                0 0 15px rgba(255, 215, 0, 0.2),
+                inset 0 0 20px rgba(255, 215, 0, 0.05);
+            position: relative;
+        }
+        
+        .feed-card::before {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            pointer-events: none;
         }
 
         .feed-card h2 {
-            color: #1e3c72;
+            font-family: 'Cinzel', serif;
+            color: #ffd700;
             font-size: 1.2em;
             margin-bottom: 15px;
             text-align: center;
+            letter-spacing: 1px;
         }
 
         .live-feed {
@@ -289,10 +415,11 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: white;
+            background: rgba(26, 11, 46, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             border-radius: 8px;
             padding: 12px 14px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
             animation: slideIn 0.35s ease;
         }
 
@@ -303,16 +430,16 @@
 
         .feed-part {
             font-weight: 600;
-            color: #1e3c72;
+            color: #ffd700;
         }
 
         .feed-qty {
-            color: #2e7d32;
+            color: #ffaa00;
             font-weight: 700;
         }
 
         .feed-time {
-            color: #999;
+            color: #8b7d6b;
             font-size: 0.85em;
             font-variant-numeric: tabular-nums;
         }
@@ -324,13 +451,25 @@
         }
 
         .vp-card {
-            background: #f7f9fc;
-            border: 1px solid #e3e9f2;
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
             border-radius: 12px;
             padding: 18px 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 
+                0 0 15px rgba(255, 215, 0, 0.2),
+                inset 0 0 20px rgba(255, 215, 0, 0.05);
             display: flex;
             flex-direction: column;
+            position: relative;
+        }
+        
+        .vp-card::before {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            pointer-events: none;
         }
 
         .vp-head {
@@ -339,23 +478,27 @@
             justify-content: space-between;
             margin-bottom: 10px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #e3e9f2;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         .vp-make {
+            font-family: 'Cinzel', serif;
             font-weight: 700;
-            color: #1e3c72;
+            color: #ffd700;
             font-size: 1.05em;
+            letter-spacing: 1px;
         }
 
         .vp-class {
+            font-family: 'Cinzel', serif;
             font-size: 0.7em;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #2a5298;
-            background: #e7eefb;
+            color: #1a0b2e;
+            background: linear-gradient(180deg, #ffd700 0%, #ffaa00 100%);
             padding: 3px 9px;
             border-radius: 12px;
+            font-weight: 700;
         }
 
         .vp-meta {
@@ -366,30 +509,34 @@
         }
 
         .vp-years {
+            font-family: 'Cinzel', serif;
             font-size: 0.72em;
             font-weight: 700;
-            color: #555;
-            font-variant-numeric: tabular-nums;
-            background: #eef1f6;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.15);
             padding: 2px 8px;
             border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         .vp-value {
-            background: #e8f5e9;
-            border: 1px solid #a5d6a7;
-            color: #1b5e20;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: #ffd700;
             border-radius: 8px;
             padding: 8px 12px;
             margin-bottom: 12px;
             font-size: 0.88em;
             font-weight: 600;
             text-align: center;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
         }
 
         .vp-value span {
             font-weight: 800;
             font-size: 1.1em;
+            color: #ffaa00;
         }
 
         .vp-list {
@@ -403,7 +550,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: white;
+            background: rgba(26, 11, 46, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.2);
             border-radius: 8px;
             padding: 9px 12px;
             font-size: 0.92em;
@@ -411,8 +559,9 @@
         }
 
         .vp-list li.vp-hot {
-            background: #fff4e5;
-            border: 1px solid #ffcc80;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
         }
 
         .vp-left {
@@ -424,19 +573,21 @@
 
         .vp-part {
             font-weight: 600;
-            color: #333;
+            color: #e0d6c2;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
         .vp-hot .vp-part::before {
-            content: "\1F525";
+            content: "\25C6";
+            color: #ffd700;
             font-size: 0.85em;
         }
 
         .vp-tag {
             align-self: flex-start;
+            font-family: 'Cinzel', serif;
             font-size: 0.6em;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -445,9 +596,9 @@
             font-weight: 700;
         }
 
-        .tag-refurb { background: #e3f2fd; color: #1565c0; }
-        .tag-pull   { background: #e8f5e9; color: #2e7d32; }
-        .tag-core   { background: #fff3e0; color: #e65100; }
+        .tag-refurb { background: rgba(59, 130, 246, 0.3); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.5); }
+        .tag-pull   { background: rgba(34, 197, 94, 0.3); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5); }
+        .tag-core   { background: rgba(249, 115, 22, 0.3); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.5); }
 
         .vp-right {
             display: flex;
@@ -459,33 +610,35 @@
         }
 
         .vp-demand {
-            color: #1e3c72;
+            color: #ffd700;
             font-weight: 700;
         }
 
         .vp-demand::after {
             content: "/wk";
             font-weight: 400;
-            color: #888;
+            color: #8b7d6b;
             font-size: 0.78em;
             margin-left: 2px;
         }
 
         .vp-resale {
-            color: #2e7d32;
+            color: #ffaa00;
             font-weight: 600;
             font-size: 0.9em;
         }
 
         .vp-resale.vp-valhi {
-            color: #1b5e20;
+            color: #ffd700;
             font-weight: 800;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
         }
 
         .vp-compat {
+            font-family: 'Cinzel', serif;
             font-size: 0.7em;
-            color: #555;
-            background: #eef1f6;
+            color: #c9b896;
+            background: rgba(255, 215, 0, 0.1);
             padding: 2px 8px;
             border-radius: 10px;
             margin-top: 4px;
@@ -495,6 +648,7 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
         .big-ticket-grid {
@@ -504,13 +658,25 @@
         }
 
         .bt-card {
-            background: #f7f9fc;
-            border: 1px solid #e3e9f2;
+            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            border: 2px solid #ffd700;
             border-radius: 12px;
             padding: 18px 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.25),
+                inset 0 0 30px rgba(255, 215, 0, 0.08);
             display: flex;
             flex-direction: column;
+            position: relative;
+        }
+        
+        .bt-card::before {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 8px;
+            pointer-events: none;
         }
 
         .bt-head {
@@ -519,50 +685,59 @@
             justify-content: space-between;
             margin-bottom: 12px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #e3e9f2;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         .bt-make {
+            font-family: 'Cinzel', serif;
             font-weight: 700;
-            color: #1e3c72;
+            color: #ffd700;
             font-size: 1.05em;
+            letter-spacing: 1px;
         }
 
         .bt-class {
+            font-family: 'Cinzel', serif;
             font-size: 0.7em;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #2a5298;
-            background: #e7eefb;
+            color: #1a0b2e;
+            background: linear-gradient(180deg, #ffd700 0%, #ffaa00 100%);
             padding: 3px 9px;
             border-radius: 12px;
+            font-weight: 700;
         }
 
         .bt-years {
+            font-family: 'Cinzel', serif;
             font-size: 0.72em;
             font-weight: 700;
-            color: #555;
-            background: #eef1f6;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.15);
             padding: 2px 8px;
             border-radius: 10px;
             margin-top: 4px;
             display: inline-block;
+            border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         .bt-section-title {
+            font-family: 'Cinzel', serif;
             font-size: 0.75em;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #666;
+            color: #ffd700;
             margin: 10px 0 6px;
             font-weight: 700;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
         }
 
         .bt-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: white;
+            background: rgba(26, 11, 46, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.2);
             border-radius: 8px;
             padding: 10px 12px;
             margin-bottom: 8px;
@@ -570,8 +745,9 @@
         }
 
         .bt-item.bt-flip {
-            border: 1px solid #ffcc80;
-            background: #fff8f0;
+            border: 1px solid #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
         }
 
         .bt-left {
@@ -582,12 +758,14 @@
         }
 
         .bt-part {
+            font-family: 'Cinzel', serif;
             font-weight: 700;
-            color: #1e3c72;
+            color: #ffd700;
             font-size: 0.95em;
         }
 
         .bt-tag {
+            font-family: 'Cinzel', serif;
             font-size: 0.6em;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -607,13 +785,15 @@
         }
 
         .bt-value {
-            color: #1b5e20;
+            color: #ffd700;
             font-weight: 800;
             font-size: 1.05em;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
         }
 
         .bt-demand {
-            color: #2a5298;
+            color: #ffaa00;
             font-weight: 700;
             font-size: 0.85em;
         }
@@ -621,15 +801,16 @@
         .bt-demand::after {
             content: "/wk";
             font-weight: 400;
-            color: #888;
+            color: #8b7d6b;
             font-size: 0.78em;
             margin-left: 2px;
         }
 
         .bt-reason {
+            font-family: 'Cinzel', serif;
             font-size: 0.7em;
-            color: #555;
-            background: #f0f0f0;
+            color: #c9b896;
+            background: rgba(255, 215, 0, 0.1);
             padding: 2px 6px;
             border-radius: 6px;
             margin-top: 3px;
@@ -638,17 +819,38 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
         .bt-flip .bt-reason {
-            background: #fff3e0;
-            color: #e65100;
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffaa00;
             font-weight: 600;
+            border-color: rgba(255, 215, 0, 0.4);
         }
 
         .bt-card.highlight {
-            border: 2px solid #2e7d32;
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+            border-color: #ff8c00;
+            box-shadow: 
+                0 0 30px rgba(255, 140, 0, 0.4),
+                inset 0 0 40px rgba(255, 140, 0, 0.1);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a0b2e;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ffd700 0%, #ff8c00 100%);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ffaa00 0%, #ff8c00 100%);
         }
     </style>
 </head>
@@ -694,19 +896,20 @@
         
         <div class="loading" id="loading">Loading data...</div>
         
-        <div class="charts-grid">
-            <div class="chart-card">
-                <h2>Top 15 Texas Vehicle Registrations</h2>
-                <div class="chart-container">
-                    <canvas id="txChart"></canvas>
-                </div>
+        <div class="live-section">
+            <div class="live-header">
+                <h2>Big Ticket Items &mdash; Auction Cheat Sheet <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
+                <p class="live-sub">Highest-value part-out targets per vehicle &middot; Discrepancy detection highlights underpriced high-value parts at auction &middot; <strong>Value</strong> highest resale &middot; <strong>Demand</strong> hottest mover &middot; <strong>Flip</strong> high value / lower demand opportunity</p>
             </div>
-            <div class="chart-card">
-                <h2>eBay Most Sold Auto Parts</h2>
-                <div class="chart-container">
-                    <canvas id="ebayChart"></canvas>
-                </div>
+            <div id="bigTicketGrid" class="big-ticket-grid"></div>
+        </div>
+
+        <div class="live-section">
+            <div class="live-header">
+                <h2>High-Demand Used Parts by Vehicle (Auction Part-Out) <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
+                <p class="live-sub">Refurbishable used-part demand &amp; resale matched to the top auction vehicles in the selected year range &mdash; updates live as demand shifts &middot; <strong>Refurb</strong> recondition &amp; sell &middot; <strong>Pull</strong> flip as-is &middot; <strong>Core</strong> scrap value &middot; <strong>Compat</strong> interchange fitment</p>
             </div>
+            <div id="vehiclePartsGrid" class="vehicle-parts-grid"></div>
         </div>
 
         <div class="live-section">
@@ -748,20 +951,19 @@
             </div>
         </div>
         
-        <div class="live-section">
-            <div class="live-header">
-                <h2>High-Demand Used Parts by Vehicle (Auction Part-Out) <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
-                <p class="live-sub">Refurbishable used-part demand &amp; resale matched to the top auction vehicles in the selected year range &mdash; updates live as demand shifts &middot; <strong>Refurb</strong> recondition &amp; sell &middot; <strong>Pull</strong> flip as-is &middot; <strong>Core</strong> scrap value &middot; <strong>Compat</strong> interchange fitment</p>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h2>Top 15 Texas Vehicle Registrations</h2>
+                <div class="chart-container">
+                    <canvas id="txChart"></canvas>
+                </div>
             </div>
-            <div id="vehiclePartsGrid" class="vehicle-parts-grid"></div>
-        </div>
-
-        <div class="live-section">
-            <div class="live-header">
-                <h2>Big Ticket Items &mdash; Auction Cheat Sheet <span class="live-badge"><span class="live-dot"></span>LIVE</span></h2>
-                <p class="live-sub">Highest-value part-out targets per vehicle &middot; Discrepancy detection highlights underpriced high-value parts at auction &middot; <strong>Value</strong> highest resale &middot; <strong>Demand</strong> hottest mover &middot; <strong>Flip</strong> high value / lower demand opportunity</p>
+            <div class="chart-card">
+                <h2>eBay Most Sold Auto Parts</h2>
+                <div class="chart-container">
+                    <canvas id="ebayChart"></canvas>
+                </div>
             </div>
-            <div id="bigTicketGrid" class="big-ticket-grid"></div>
         </div>
 
         <footer>
