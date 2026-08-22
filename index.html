@@ -8,9 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=MedievalSharp&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=MedievalSharp&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
@@ -18,8 +15,8 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #0d0d2b;
             background-image: 
-                radial-gradient(ellipse at top, #1a0b2e 0%, #0d0d2b 60%),
-                radial-gradient(ellipse at bottom, #2d1b4e 0%, #0d0d2b 60%);
+                radial-gradient(ellipse at top, #2e0b0b 0%, #0d0d2b 60%),
+                radial-gradient(ellipse at bottom, #1a0b2e 0%, #0d0d2b 60%);
             min-height: 100vh;
             color: #e0d6c2;
             padding: 20px;
@@ -33,7 +30,7 @@
         header {
             text-align: center;
             padding: 40px 20px;
-            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            background: linear-gradient(180deg, #2e0b0b 0%, #1a0b2e 100%);
             border: 2px solid #ffd700;
             border-radius: 15px;
             margin-bottom: 30px;
@@ -41,6 +38,7 @@
                 0 0 20px rgba(255, 215, 0, 0.3),
                 inset 0 0 30px rgba(255, 215, 0, 0.1);
             position: relative;
+            overflow: hidden;
         }
         
         header::before {
@@ -234,7 +232,7 @@
         }
         
         .year-filter {
-            background: linear-gradient(180deg, #1a0b2e 0%, #2d1b4e 100%);
+            background: linear-gradient(180deg, #2e0b0b 0%, #1a0b2e 100%);
             border: 2px solid #ffd700;
             border-radius: 12px;
             padding: 20px 30px;
@@ -345,6 +343,57 @@
             border: 1px solid #ff8c00;
             box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
         }
+        
+        .marquee-wrap {
+            margin-top: 18px;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 215, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.4);
+            background: rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        
+        .marquee-wrap::before,
+        .marquee-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .marquee-wrap::before {
+            left: 0;
+            background: linear-gradient(90deg, #1a0b2e 0%, rgba(26, 11, 46, 0) 100%);
+        }
+        
+        .marquee-wrap::after {
+            right: 0;
+            background: linear-gradient(-90deg, #1a0b2e 0%, rgba(26, 11, 46, 0) 100%);
+        }
+        
+        .marquee-track {
+            display: flex;
+            gap: 40px;
+            animation: marquee 22s linear infinite;
+            white-space: nowrap;
+            padding: 10px 0;
+        }
+        
+        .marquee-item {
+            font-family: 'Cinzel', serif;
+            color: #ffd700;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.35);
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
 
         .live-dot {
             width: 9px;
@@ -354,11 +403,22 @@
             animation: pulse 1.4s infinite;
             box-shadow: 0 0 8px rgba(255, 140, 0, 0.8);
         }
+        
+        .live-dot.red {
+            background: #ef4444;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+        }
 
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.8); }
             70% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
             100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+        
+        @keyframes pulseRed {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); }
+            70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
         .live-grid {
@@ -559,9 +619,15 @@
         }
 
         .vp-list li.vp-hot {
-            background: rgba(255, 215, 0, 0.15);
-            border: 1px solid #ffd700;
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid #ef4444;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.25);
+        }
+
+        .vp-hot .vp-part::before {
+            content: "\25C6";
+            color: #ef4444;
+            font-size: 0.85em;
         }
 
         .vp-left {
@@ -745,9 +811,23 @@
         }
 
         .bt-item.bt-flip {
-            border: 1px solid #ffd700;
-            background: rgba(255, 215, 0, 0.1);
-            box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+            border: 1px solid #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+        }
+
+        .bt-flip .bt-reason {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+            font-weight: 600;
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        .bt-card.highlight {
+            border-color: #ef4444;
+            box-shadow: 
+                0 0 30px rgba(239, 68, 68, 0.35),
+                inset 0 0 40px rgba(239, 68, 68, 0.1);
         }
 
         .bt-left {
@@ -806,34 +886,11 @@
             margin-left: 2px;
         }
 
-        .bt-reason {
-            font-family: 'Cinzel', serif;
-            font-size: 0.7em;
-            color: #c9b896;
-            background: rgba(255, 215, 0, 0.1);
-            padding: 2px 6px;
-            border-radius: 6px;
-            margin-top: 3px;
-            display: inline-block;
-            max-width: 200px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-        }
-
-        .bt-flip .bt-reason {
-            background: rgba(255, 215, 0, 0.2);
-            color: #ffaa00;
-            font-weight: 600;
-            border-color: rgba(255, 215, 0, 0.4);
-        }
-
         .bt-card.highlight {
-            border-color: #ff8c00;
+            border-color: #ef4444;
             box-shadow: 
-                0 0 30px rgba(255, 140, 0, 0.4),
-                inset 0 0 40px rgba(255, 140, 0, 0.1);
+                0 0 30px rgba(239, 68, 68, 0.35),
+                inset 0 0 40px rgba(239, 68, 68, 0.1);
         }
         
         ::-webkit-scrollbar {
@@ -860,6 +917,18 @@
             <h1>Texas Vehicle Registration & eBay Parts Analytics</h1>
             <p class="subtitle">Cross-referencing Texas vehicle registrations with most sold auto parts on eBay</p>
             <p class="timestamp" id="timestamp">Last updated: Loading...</p>
+            <div class="marquee-wrap">
+                <div class="marquee-track" id="marqueeTrack">
+                    <span class="marquee-item">⚡ TOP SELLER: Brake Pads — 15,420 units/week</span>
+                    <span class="marquee-item">🔥 TRENDING: LED Headlights — +18% demand</span>
+                    <span class="marquee-item">💰 FLIP ALERT: Tesla Model Y MCU — $620 resale</span>
+                    <span class="marquee-item">🚗 HOT AUCTION: Ford F-150 parts — 210k+ registrations</span>
+                    <span class="marquee-item">⚡ TOP SELLER: Brake Pads — 15,420 units/week</span>
+                    <span class="marquee-item">🔥 TRENDING: LED Headlights — +18% demand</span>
+                    <span class="marquee-item">💰 FLIP ALERT: Tesla Model Y MCU — $620 resale</span>
+                    <span class="marquee-item">🚗 HOT AUCTION: Ford F-150 parts — 210k+ registrations</span>
+                </div>
+            </div>
         </header>
         
         <div class="stats-grid">
@@ -1337,6 +1406,26 @@
             }
             renderVehicleParts();
             renderBigTicketItems();
+            updateMarquee();
+        }
+
+        function updateMarquee() {
+            const track = document.getElementById('marqueeTrack');
+            if (!track) return;
+            const parts = Object.keys(liveWeekly).sort((a, b) => liveWeekly[b] - liveWeekly[a]).slice(0, 8);
+            const makes = [...new Set(TEXAS_DATA.map(d => d.make))].slice(0, 5);
+            const items = [];
+            parts.forEach(p => items.push(`⚡ ${p} — ${liveWeekly[p].toLocaleString()} units/wk`));
+            makes.forEach(m => {
+                const cls = classify(m);
+                const data = computeBigTicketForMake(m, cls);
+                if (data && data.flipPart) {
+                    items.push(`💰 FLIP: ${m} ${data.flipPart.name} — $${data.flipPart.resale.toLocaleString()}`);
+                }
+            });
+            const repeats = [];
+            for (let i = 0; i < 2; i++) repeats.push(...items);
+            track.innerHTML = repeats.map(text => `<span class="marquee-item">${text}</span>`).join('');
         }
 
         // ----- Cross-reference: match live eBay part demand to dataset vehicles -----
@@ -1648,19 +1737,20 @@
              grid.innerHTML = cards || '<p style="text-align:center;color:#666;">No data available for selected year range.</p>';
          }
 
-         document.addEventListener('DOMContentLoaded', () => {
-             populateYearOptions();
-             initCharts();
-             updateStats();
-             initLiveWeekly();
-             updateWeeklyStats();
-             renderFeed();
-             initLiveDemand();
-             renderBigTicketItems();
+          document.addEventListener('DOMContentLoaded', () => {
+              populateYearOptions();
+              initCharts();
+              updateStats();
+              initLiveWeekly();
+              updateWeeklyStats();
+              renderFeed();
+              initLiveDemand();
+              renderBigTicketItems();
+              updateMarquee();
 
-             document.getElementById('yearSelect').addEventListener('change', updateYearFilter);
-             setInterval(liveTick, 2000);
-         });
+              document.getElementById('yearSelect').addEventListener('change', updateYearFilter);
+              setInterval(liveTick, 2000);
+          });
     </script>
 </body>
 </html>
